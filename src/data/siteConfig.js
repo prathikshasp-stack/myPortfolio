@@ -22,7 +22,7 @@ export const siteConfig = {
   // Example: REACT_APP_CONTACT_FORM_ENDPOINT=https://formspree.io/f/your-form-id
   contactFormEndpoint: process.env.REACT_APP_CONTACT_FORM_ENDPOINT || '',
   socialLinks: {
-    github: 'https://github.com/your-github-username', // Configurable placeholder
+    github: 'https://github.com/prathikshasp-stack', // Configurable placeholder
     linkedin: 'https://www.linkedin.com/in/prathiksha-s-p-6870211b7/',
   },
   navLinks: [
