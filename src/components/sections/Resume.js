@@ -133,14 +133,8 @@ export function Resume() {
               <Badge variant={isReady ? 'status' : 'default'} showDot={isReady}>
                 {isReady ? 'PDF Ready' : 'PDF Missing'}
               </Badge>
-              <Badge>Configurable Path</Badge>
             </div>
 
-            <p className="resume-card__hint">
-              To update this resume later, replace{' '}
-              <code>public/{resumeFileName}</code> or change{' '}
-              <code>resumeUrl</code> in <code>src/data/siteConfig.js</code>.
-            </p>
           </div>
         </Card>
         </Reveal>

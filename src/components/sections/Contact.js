@@ -50,6 +50,14 @@ function MailIcon() {
   );
 }
 
+function PhoneIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z" />
+    </svg>
+  );
+}
+
 function LinkedInIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -71,7 +79,7 @@ export function Contact() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [submitting, setSubmitting] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedField, setCopiedField] = useState(null);
 
   const formEndpoint = siteConfig.contactFormEndpoint;
   const isEndpointConnected = Boolean(formEndpoint && formEndpoint.trim());
@@ -87,13 +95,13 @@ export function Contact() {
     }
   };
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (field, value) => {
     try {
-      await navigator.clipboard.writeText(siteConfig.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      window.setTimeout(() => setCopiedField(null), 2000);
     } catch {
-      setCopied(false);
+      setCopiedField(null);
     }
   };
 
@@ -201,10 +209,35 @@ export function Contact() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={handleCopyEmail}
+                onClick={() => handleCopy('email', siteConfig.email)}
                 aria-label="Copy email address"
               >
-                {copied ? 'Copied' : 'Copy'}
+                {copiedField === 'email' ? 'Copied' : 'Copy'}
+              </Button>
+            </Card>
+
+            <Card variant="interactive" className="contact-channel">
+              <div className="contact-channel__main">
+                <span className="contact-channel__icon">
+                  <PhoneIcon />
+                </span>
+                <div>
+                  <span className="contact-channel__label">Phone</span>
+                  <a
+                    href={siteConfig.phoneHref}
+                    className="contact-channel__value"
+                  >
+                    {siteConfig.phone}
+                  </a>
+                </div>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => handleCopy('phone', siteConfig.phone)}
+                aria-label="Copy phone number"
+              >
+                {copiedField === 'phone' ? 'Copied' : 'Copy'}
               </Button>
             </Card>
 
@@ -270,156 +303,6 @@ export function Contact() {
             </Card>
           </div>
 
-          {/* Contact Form */}
-          <Card variant="featured" className="contact-form-card">
-            <form
-              className="contact-form"
-              onSubmit={handleSubmit}
-              noValidate
-              aria-label="Contact form"
-              aria-busy={submitting}
-            >
-              {!isEndpointConnected && (
-                <div className="contact-banner contact-banner--info" role="note">
-                  <span>
-                    <strong>Note:</strong> Form submission service is not
-                    connected yet. Submitting validates your fields without
-                    pretending to send a message. Connect a backend or form
-                    service via <code>REACT_APP_CONTACT_FORM_ENDPOINT</code>{' '}
-                    (for example, Formspree), or email me directly.
-                  </span>
-                </div>
-              )}
-
-              <div className="contact-form__row">
-                <div className="form-field">
-                  <label htmlFor="contact-name" className="form-label">
-                    Name<span className="form-label__req" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    placeholder="Your name"
-                    value={values.name}
-                    onChange={handleChange}
-                    className={`form-input ${errors.name ? 'form-input--error' : ''}`}
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                    required
-                  />
-                  {errors.name && (
-                    <span id="contact-name-error" className="form-error" role="alert">
-                      {errors.name}
-                    </span>
-                  )}
-                </div>
-
-                <div className="form-field">
-                  <label htmlFor="contact-email" className="form-label">
-                    Email<span className="form-label__req" aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    value={values.email}
-                    onChange={handleChange}
-                    className={`form-input ${errors.email ? 'form-input--error' : ''}`}
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                    required
-                  />
-                  {errors.email && (
-                    <span id="contact-email-error" className="form-error" role="alert">
-                      {errors.email}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="contact-subject" className="form-label">
-                  Subject<span className="form-label__req" aria-hidden="true">*</span>
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  placeholder="How can I help?"
-                  value={values.subject}
-                  onChange={handleChange}
-                  className={`form-input ${errors.subject ? 'form-input--error' : ''}`}
-                  aria-invalid={Boolean(errors.subject)}
-                  aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                  required
-                />
-                {errors.subject && (
-                  <span id="contact-subject-error" className="form-error" role="alert">
-                    {errors.subject}
-                  </span>
-                )}
-              </div>
-
-              <div className="form-field">
-                <label htmlFor="contact-message" className="form-label">
-                  Message<span className="form-label__req" aria-hidden="true">*</span>
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  placeholder="Share details about the opportunity or project..."
-                  value={values.message}
-                  onChange={handleChange}
-                  className={`form-textarea ${errors.message ? 'form-textarea--error' : ''}`}
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                  required
-                />
-                {errors.message && (
-                  <span id="contact-message-error" className="form-error" role="alert">
-                    {errors.message}
-                  </span>
-                )}
-              </div>
-
-              {status.type === 'success' && (
-                <div className="contact-banner contact-banner--success" role="status">
-                  {status.message}
-                </div>
-              )}
-
-              {status.type === 'error' && (
-                <div className="contact-banner contact-banner--error" role="alert">
-                  {status.message}
-                </div>
-              )}
-
-              {status.type === 'unconfigured' && (
-                <div className="contact-banner contact-banner--warning" role="alert">
-                  <span>{status.message}</span>
-                  <div>
-                    <Button variant="outline" size="sm" href={buildMailtoHref()}>
-                      Open Draft in Email App
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              <div className="contact-form__footer">
-                <span className="text-muted" style={{ fontSize: 'var(--text-xs)' }}>
-                  All fields marked * are required.
-                </span>
-                <Button variant="primary" size="md" type="submit" disabled={submitting}>
-                  {submitting && <span className="btn-spinner" aria-hidden="true" />}
-                  {submitting ? 'Sending...' : 'Send Message'}
-                </Button>
-              </div>
-            </form>
-          </Card>
         </div>
         </Reveal>
       </div>

@@ -170,6 +170,10 @@ test('validates contact form honestly and renders footer details', () => {
   ).toHaveAttribute('href', 'mailto:prathikshasp15@gmail.com');
 
   expect(
+    screen.getByRole('link', { name: '+91 9916181164' })
+  ).toHaveAttribute('href', 'tel:+919916181164');
+
+  expect(
     screen.getAllByRole('link', { name: /linkedin/i })[0]
   ).toHaveAttribute(
     'href',

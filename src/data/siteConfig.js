@@ -7,6 +7,8 @@ export const siteConfig = {
   title: 'Frontend Developer',
   brandMark: 'P',
   email: 'prathikshasp15@gmail.com',
+  phone: '+91 9916181164',
+  phoneHref: 'tel:+919916181164',
   greeting: "Hello, I'm Pratiksha.",
   headline: 'Building resilient, refined interfaces for the modern web.',
   roleLine: 'Frontend Developer | React | Angular | JavaScript | TypeScript',
