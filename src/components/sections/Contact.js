@@ -78,22 +78,12 @@ export function Contact() {
   const [values, setValues] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: 'idle', message: '' });
-  const [submitting, setSubmitting] = useState(false);
+  const [setSubmitting] = useState(false);
   const [copiedField, setCopiedField] = useState(null);
 
   const formEndpoint = siteConfig.contactFormEndpoint;
   const isEndpointConnected = Boolean(formEndpoint && formEndpoint.trim());
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setValues((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: undefined }));
-    }
-    if (status.type !== 'idle') {
-      setStatus({ type: 'idle', message: '' });
-    }
-  };
 
   const handleCopy = async (field, value) => {
     try {
@@ -102,75 +92,6 @@ export function Contact() {
       window.setTimeout(() => setCopiedField(null), 2000);
     } catch {
       setCopiedField(null);
-    }
-  };
-
-  const buildMailtoHref = () => {
-    const subject = encodeURIComponent(values.subject.trim() || 'Portfolio Inquiry');
-    const body = encodeURIComponent(
-      `Hi ${siteConfig.name},\n\n${values.message.trim()}\n\nBest,\n${values.name.trim()} (${values.email.trim()})`
-    );
-    return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const validationErrors = validateForm(values);
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setStatus({
-        type: 'error',
-        message: 'Please fix the highlighted fields before submitting.',
-      });
-      return;
-    }
-
-    setErrors({});
-
-    if (!isEndpointConnected) {
-      setStatus({
-        type: 'unconfigured',
-        message:
-          'No form backend is connected yet, so this message was not sent. You can send it directly via your email app below, or configure REACT_APP_CONTACT_FORM_ENDPOINT.',
-      });
-      return;
-    }
-
-    setSubmitting(true);
-    setStatus({ type: 'idle', message: '' });
-
-    try {
-      const response = await fetch(formEndpoint, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          email: values.email.trim(),
-          subject: values.subject.trim(),
-          message: values.message.trim(),
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Submission failed (${response.status})`);
-      }
-
-      setValues(INITIAL_FORM);
-      setStatus({
-        type: 'success',
-        message: 'Thank you for reaching out. Your message has been sent successfully.',
-      });
-    } catch {
-      setStatus({
-        type: 'error',
-        message: `Unable to send your message right now. Please try again later or email me directly at ${siteConfig.email}.`,
-      });
-    } finally {
-      setSubmitting(false);
     }
   };
 
