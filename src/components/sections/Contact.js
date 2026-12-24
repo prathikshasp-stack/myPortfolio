@@ -3,16 +3,6 @@ import { Button, Card, Reveal } from '../common';
 import { siteConfig } from '../../data/siteConfig';
 import './Contact.css';
 
-const INITIAL_FORM = {
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
-};
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
 function MailIcon() {
   return (
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
