@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Technical Skills Section
+   ========================================================================== */
+
+.skill-card {
+  height: 100%;
+  gap: var(--space-5);
+}
+
+.skill-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.skill-card__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.skill-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-smooth);
+}
+
+.skill-card__icon--cyan {
+  background-color: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.24);
+  color: var(--accent-cyan);
+}
+
+.skill-card__icon--blue {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.24);
+  color: var(--accent-blue);
+}
+
+.skill-card__icon--purple {
+  background-color: rgba(139, 92, 246, 0.1);
+  border-color: rgba(139, 92, 246, 0.24);
+  color: var(--accent-purple);
+}
+
+.skill-card:hover .skill-card__icon {
+  transform: translateY(-1px) scale(1.04);
+}
+
+.skill-card__index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.skill-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skill-card__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-inset);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.25;
+  transition:
+    color var(--duration-fast) var(--ease-smooth),
+    border-color var(--duration-fast) var(--ease-smooth),
+    background-color var(--duration-fast) var(--ease-smooth);
+}
+
+.skill-card:hover .skill-card__item {
+  border-color: var(--border-default);
+}
+
+.skill-card__item:hover {
+  color: var(--text-primary);
+  border-color: var(--border-accent);
+  background-color: var(--accent-surface);
+}

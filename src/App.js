@@ -1,25 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
+import { matchProjectSlug, useRouter } from './hooks/useRouter';
+import { Home } from './pages/Home';
+import { ProjectDetailPage } from './pages/ProjectDetailPage';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  const { pathname, navigate } = useRouter();
+  const projectSlug = matchProjectSlug(pathname);
+
+  if (projectSlug) {
+    return <ProjectDetailPage slug={projectSlug} onNavigate={navigate} />;
+  }
+
+  return <Home onNavigate={navigate} />;
 }
 
 export default App;
