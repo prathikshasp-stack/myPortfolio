@@ -4,7 +4,7 @@ export const experienceData = [
     company: 'Tech Mahindra',
     role: 'Frontend Developer',
     duration: 'December 2023 – Present',
-    durationNote: 'Approximately 3 years (verify against latest resume)',
+    durationNote: 'Approximately 3 years',
     location: 'Bengaluru, India',
     employmentType: 'Full-Time',
     summary:
@@ -12,7 +12,7 @@ export const experienceData = [
     highlights: [
       'Enterprise frontend application development across analytics, modernization, knowledge-management, and workflow portals.',
       'React and Angular development using TypeScript and JavaScript.',
-      'Responsive UI development for desktop, tablet, and mobile viewports.',
+      'Responsive UI development',
       'REST API integration using Axios, HttpClient, and request interceptors.',
       'Form validation and reusable UI component development.',
       'Authentication integration with OAuth, OIDC, and Ping Identity SSO.',
